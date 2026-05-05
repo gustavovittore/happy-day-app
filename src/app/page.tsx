@@ -340,31 +340,30 @@ export default function Home() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f8f3e8] text-[#24323f]">
+    <main className="relative min-h-screen overflow-hidden bg-[#eaf8f3] text-[#12324a]">
       <BackgroundMotifs />
 
-      <section className="relative mx-auto flex min-h-screen w-full max-w-[1440px] flex-col px-3 py-3 sm:px-6 sm:py-5 lg:px-8">
+      <section className="relative mx-auto flex min-h-screen w-full max-w-[1440px] flex-col overflow-hidden px-3 py-3 sm:px-6 sm:py-5 lg:px-8">
         <Header progress={progress} currentStep={currentStep} />
 
-        <div className="grid flex-1 items-stretch gap-4 py-4 lg:grid-cols-[0.92fr_1.08fr] lg:gap-7 lg:py-7">
+        <div className="grid min-w-0 flex-1 items-stretch gap-4 py-4 lg:grid-cols-[0.92fr_1.08fr] lg:gap-7 lg:py-7">
           <VisualPanel step={step} progress={progress} answers={answers} />
 
           <form
             onSubmit={handleSubmit}
-            className="relative flex min-h-[590px] flex-col overflow-hidden rounded-[1.75rem] border border-[#e7dfd0] bg-[#fffdfa]/95 p-4 shadow-[0_28px_80px_rgba(45,58,69,0.13)] backdrop-blur-xl sm:min-h-[650px] sm:p-7 lg:p-9"
+            className="relative flex min-h-[590px] min-w-0 max-w-full flex-col overflow-hidden rounded-[1.75rem] border border-white/85 bg-white/96 p-4 shadow-[0_28px_90px_rgba(18,50,74,0.14)] backdrop-blur-xl sm:min-h-[650px] sm:p-7 lg:p-9"
           >
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d5b76d] to-transparent" />
-            <div className="pointer-events-none absolute right-0 top-0 h-32 w-32 border-b border-l border-[#eadfcb]/70 bg-[#fbf7ee]/60" />
+            <div className="brand-ribbon pointer-events-none absolute inset-x-7 top-0 h-1.5 rounded-b-full" />
 
             <div key={`${step.id}-head`} className="relative mb-6 animate-step-in">
               <div className="mb-4 flex items-center gap-3">
-                <span className="h-px w-8 bg-[#d5a33c]" />
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#d99022]">{step.eyebrow}</p>
+                <span className="h-1.5 w-12 rounded-full bg-[#0098da]" />
+                <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0098da]">{step.eyebrow}</p>
               </div>
-              <h1 className="max-w-3xl text-[2rem] font-semibold leading-[1.05] text-[#1f3140] sm:text-5xl lg:text-[3.45rem]">
+              <h1 className="max-w-3xl break-words text-[2.05rem] font-black leading-[1.02] text-[#12324a] sm:text-5xl lg:text-[3.45rem]">
                 {step.title}
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-[#65727f] sm:text-lg">{step.description}</p>
+              <p className="mt-4 max-w-2xl text-base font-medium leading-7 text-[#426276] sm:text-lg">{step.description}</p>
             </div>
 
             <div key={step.id} className="relative flex-1 animate-step-in">
@@ -379,7 +378,7 @@ export default function Home() {
             </div>
 
             {touched && isInvalid ? (
-              <div className="relative mt-5 rounded-2xl border border-[#f2c6b8] bg-[#fff5f1] px-4 py-3 text-sm font-semibold text-[#9b4a32] shadow-[0_12px_26px_rgba(155,74,50,0.08)]">
+              <div className="relative mt-5 rounded-2xl border border-[#ed3237]/25 bg-[#fff4f3] px-4 py-3 text-sm font-bold text-[#b6292d] shadow-[0_12px_26px_rgba(237,50,55,0.08)]">
                 Preencha os campos obrigatórios para continuar.
               </div>
             ) : null}
@@ -390,7 +389,7 @@ export default function Home() {
                 type="button"
                 onClick={goBack}
                 disabled={!canGoBack}
-                className="group h-14 rounded-2xl border border-[#d7e1e4] bg-white/70 px-6 text-base font-bold text-[#526170] transition duration-300 hover:-translate-y-0.5 hover:border-[#a9c4c9] hover:bg-[#f6fbfb] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+                className="group h-14 rounded-2xl border border-[#d7ece9] bg-white px-6 text-base font-black text-[#2f5568] shadow-[0_10px_22px_rgba(18,50,74,0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-[#0098da]/45 hover:bg-[#f4fbff] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
               >
                 Voltar
               </button>
@@ -398,7 +397,7 @@ export default function Home() {
               <button
                 type="submit"
                 disabled={isProcessingLocked}
-                className="h-14 rounded-2xl bg-[#245b64] px-8 text-base font-black text-white shadow-[0_18px_38px_rgba(36,91,100,0.3)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#1d4d55] hover:shadow-[0_22px_46px_rgba(36,91,100,0.36)] focus:outline-none focus:ring-4 focus:ring-[#8ec9cf]/45 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0 disabled:hover:bg-[#245b64]"
+                className="h-14 rounded-2xl bg-[#0098da] px-8 text-base font-black text-white shadow-[0_18px_38px_rgba(0,152,218,0.28)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0088c4] hover:shadow-[0_22px_46px_rgba(0,152,218,0.34)] focus:outline-none focus:ring-4 focus:ring-[#0098da]/25 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0 disabled:hover:bg-[#0098da]"
               >
                 {submitLabel}
               </button>
@@ -415,35 +414,36 @@ function Header({ progress, currentStep }: { progress: number; currentStep: numb
   const isComplete = currentStep === steps.length - 1;
 
   return (
-    <header className="relative z-10 overflow-hidden rounded-[1.5rem] border border-[#e7dfd0] bg-[#fffdfa]/92 px-4 py-4 shadow-[0_16px_46px_rgba(56,71,87,0.08)] backdrop-blur-xl sm:px-6">
-      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-64 border-l border-[#eadfcb]/70 bg-[linear-gradient(135deg,rgba(248,243,232,0.78),rgba(255,255,255,0.22))] lg:block" />
+    <header className="relative z-10 w-full max-w-full overflow-hidden rounded-[1.5rem] border border-white/80 bg-white/94 px-4 py-4 shadow-[0_18px_54px_rgba(18,50,74,0.09)] backdrop-blur-xl sm:px-6">
+      <div className="brand-ribbon pointer-events-none absolute inset-x-6 top-0 h-1.5 rounded-b-full" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-64 border-l border-[#e1f0ec]/80 bg-[linear-gradient(135deg,rgba(234,248,243,0.9),rgba(255,255,255,0.2))] lg:block" />
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-          <div className="relative h-16 w-32 shrink-0 overflow-hidden sm:h-[76px] sm:w-40">
+          <div className="relative h-14 w-28 shrink-0 overflow-hidden sm:h-[76px] sm:w-40">
             <Image
               src="/brand/logo-happy-day.png.png"
               alt="Colégio Happy Day"
               fill
-              sizes="(min-width: 640px) 160px, 128px"
+              sizes="(min-width: 640px) 160px, 112px"
               className="object-contain object-left"
               priority
             />
           </div>
-          <div className="hidden min-w-0 border-l border-[#d9e2e4] pl-4 sm:block">
-            <p className="text-sm font-black text-[#24323f]">Mapa Familiar</p>
-            <p className="mt-1 text-sm font-semibold text-[#6e7a85]">Escolha escolar com clareza e acolhimento</p>
+          <div className="hidden min-w-0 border-l border-[#d9ece8] pl-4 sm:block">
+            <p className="text-sm font-black text-[#12324a]">Mapa Familiar</p>
+            <p className="mt-1 text-sm font-semibold text-[#426276]">Escolha escolar com clareza e acolhimento</p>
           </div>
         </div>
 
-        <div className="relative min-w-[104px] rounded-xl border border-[#dce8e8] bg-[#f8fcfb] px-3 py-2 text-right sm:min-w-[150px] sm:px-4">
-          <p className="text-lg font-black text-[#245b64] sm:text-2xl">{progress}%</p>
-          <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#7a8793]">concluído</p>
+        <div className="relative min-w-[88px] rounded-xl border border-[#d9efe9] bg-[#f4fbf8] px-2 py-2 text-right sm:min-w-[150px] sm:px-4">
+          <p className="text-lg font-black text-[#0098da] sm:text-2xl">{progress}%</p>
+          <p className="text-[0.6rem] font-bold uppercase tracking-[0.1em] text-[#5c7382] sm:text-[0.68rem] sm:tracking-[0.14em]">concluído</p>
         </div>
       </div>
 
-      <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#edf1ec]">
+      <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-[#e2f0ee] shadow-inner">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#d5a33c] via-[#79c4c8] to-[#245b64] transition-all duration-700 ease-out"
+          className="brand-ribbon h-full rounded-full transition-all duration-700 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -452,19 +452,19 @@ function Header({ progress, currentStep }: { progress: number; currentStep: numb
           <span
             key={item.id}
             className={`h-1 flex-1 rounded-full transition duration-500 ${
-              index < currentStep || isComplete ? "bg-[#245b64]" : "bg-[#dfe7e4]"
+              index < currentStep || isComplete ? "bg-[#0098da]" : "bg-[#dfeeea]"
             }`}
           />
         ))}
       </div>
-      <p className="mt-2 text-xs font-semibold text-[#7a8793]">Bloco {currentStep + 1} de {steps.length}</p>
+      <p className="mt-2 text-xs font-bold text-[#5c7382]">Bloco {currentStep + 1} de {steps.length}</p>
     </header>
   );
 }
 
 function VisualPanel({ step, progress, answers }: { step: Step; progress: number; answers: Answers }) {
   return (
-    <aside className="relative min-h-[330px] overflow-hidden rounded-[1.75rem] border border-[#e7dfd0] shadow-[0_28px_90px_rgba(56,71,87,0.16)] sm:min-h-[440px] lg:min-h-[650px]">
+    <aside className="relative min-h-[520px] min-w-0 max-w-full overflow-hidden rounded-[1.75rem] border-[7px] border-white shadow-[0_28px_90px_rgba(18,50,74,0.18)] sm:min-h-[440px] lg:min-h-[650px]">
       <Image
         src={step.image}
         alt=""
@@ -473,37 +473,37 @@ function VisualPanel({ step, progress, answers }: { step: Step; progress: number
         className="object-cover"
         priority={step.kind === "start"}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#102b34]/88 via-[#102b34]/38 to-[#f8f3e8]/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#12324a]/90 via-[#12324a]/36 to-[#eaf8f3]/8" />
 
       <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7 lg:p-8">
-        <div className="mb-4 inline-flex items-center gap-3 rounded-xl border border-white/24 bg-white/16 px-4 py-2 text-xs font-black uppercase tracking-[0.16em] backdrop-blur-md">
-          <span className="h-px w-7 bg-[#f7d98a]" />
+        <div className="mb-4 inline-flex items-center gap-3 rounded-xl border border-white/24 bg-white/18 px-4 py-2 text-xs font-black uppercase tracking-[0.14em] backdrop-blur-md">
+          <span className="h-1.5 w-7 rounded-full bg-[#ffcc29]" />
           Happy Day
         </div>
-        <h2 className="max-w-xl text-2xl font-semibold leading-tight sm:text-4xl">
+        <h2 className="max-w-xl break-words text-2xl font-black leading-tight sm:text-4xl">
           {answers.childName
             ? `${answers.childName} merece uma rotina com presença, segurança e alegria.`
             : "As melhores escolhas acontecem quando cuidado e clareza se encaixam."}
         </h2>
-        <p className="mt-4 max-w-lg text-sm leading-6 text-white/84 sm:text-base">
+        <p className="mt-4 max-w-lg break-words text-sm leading-6 text-white/84 sm:text-base">
           Um mapa em etapas para aproximar valores da família, momento da criança e ambiente escolar ideal.
         </p>
 
-        <div className="mt-6 grid grid-cols-3 gap-2">
+        <div className="mt-6 grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2">
           {["30+ anos", "Turmas menores", "Família perto"].map((item) => (
-            <div key={item} className="rounded-xl border border-white/22 bg-white/15 px-3 py-3 text-center text-xs font-black backdrop-blur-md sm:text-sm">
+            <div key={item} className="min-w-0 rounded-xl border border-white/22 bg-white/15 px-2 py-3 text-center text-[0.68rem] font-black leading-tight backdrop-blur-md sm:px-3 sm:text-sm">
               {item}
             </div>
           ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-white/18 bg-white/14 p-4 backdrop-blur-md">
+        <div className="mt-6 rounded-2xl border border-white/18 bg-white/16 p-4 backdrop-blur-md">
           <div className="flex items-center justify-between gap-4 text-sm font-bold text-white/90">
             <span>Análise familiar</span>
             <span>{progress}%</span>
           </div>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/20">
-            <div className="h-full rounded-full bg-[#f2b546] transition-all duration-700" style={{ width: `${progress}%` }} />
+            <div className="brand-ribbon h-full rounded-full transition-all duration-700" style={{ width: `${progress}%` }} />
           </div>
         </div>
       </div>
@@ -534,10 +534,10 @@ function StepContent({
           <InfoTile title="Fluxo leve" text="Uma etapa por vez, com perguntas claras e acolhedoras." accent="blue" />
           <InfoTile title="Próximo passo claro" text="No final, um painel orienta contato e visita." accent="green" />
         </div>
-        <div className="rounded-[1.75rem] border border-[#e0e8e9] bg-[#f8fcfb] p-5">
+        <div className="rounded-[1.75rem] border border-[#dff1ec] bg-[#f4fbf8] p-5">
           <div className="grid gap-3 sm:grid-cols-4">
             {journeySteps.slice(0, 4).map((item) => (
-              <div key={item.id} className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-[#526170] shadow-[0_10px_24px_rgba(56,71,87,0.06)]">
+              <div key={item.id} className="rounded-2xl bg-white px-4 py-3 text-sm font-black text-[#2f5568] shadow-[0_10px_24px_rgba(18,50,74,0.06)]">
                 {item.eyebrow}
               </div>
             ))}
@@ -575,22 +575,22 @@ function StepContent({
               }
               className={`group relative overflow-hidden rounded-[1.25rem] border p-4 text-left transition duration-300 sm:p-5 ${
                 isSelected
-                  ? "border-[#245b64] bg-[#f5fbfa] shadow-[0_18px_42px_rgba(36,91,100,0.12)]"
-                  : "border-[#e2dbce] bg-white hover:-translate-y-0.5 hover:border-[#b9cdd0] hover:bg-[#fffefa] hover:shadow-[0_14px_32px_rgba(56,71,87,0.08)]"
+                  ? "border-[#0098da] bg-[#f1fbff] shadow-[0_18px_42px_rgba(0,152,218,0.13)]"
+                  : "border-[#dcece8] bg-white hover:-translate-y-0.5 hover:border-[#0098da]/35 hover:bg-[#fbfffe] hover:shadow-[0_14px_32px_rgba(18,50,74,0.08)]"
               }`}
             >
-              <div className="absolute inset-y-5 left-0 w-1 bg-[#d5a33c]/0 transition duration-300 group-hover:bg-[#d5a33c]/35" />
+              <div className="absolute inset-y-5 left-0 w-1 rounded-r-full bg-[#ffcc29]/0 transition duration-300 group-hover:bg-[#ffcc29]" />
               <div className="relative flex items-start gap-3">
                 <span
                   className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition duration-300 ${
-                    isSelected ? "scale-105 border-[#245b64] bg-[#245b64]" : "border-[#c7d0d2] bg-white group-hover:border-[#77bfc5]"
+                    isSelected ? "scale-105 border-[#0098da] bg-[#0098da]" : "border-[#bddbd7] bg-white group-hover:border-[#0098da]"
                   }`}
                 >
                   {isSelected ? <span className="h-2.5 w-2.5 rounded-sm bg-white" /> : null}
                 </span>
                 <span className="pr-5">
-                  <span className="block text-base font-black text-[#263746]">{option.label}</span>
-                  <span className="mt-1 block text-sm leading-6 text-[#64717f]">{option.description}</span>
+                  <span className="block text-base font-black text-[#12324a]">{option.label}</span>
+                  <span className="mt-1 block text-sm font-medium leading-6 text-[#4d6f82]">{option.description}</span>
                 </span>
               </div>
             </button>
@@ -602,16 +602,16 @@ function StepContent({
 
   if (step.kind === "processing") {
     return (
-      <div className="relative overflow-hidden rounded-[1.75rem] border border-[#dce8e8] bg-[#fffdfa] p-5 shadow-[0_20px_50px_rgba(56,71,87,0.09)] sm:p-6">
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d5a33c] to-transparent" />
-        <div className="rounded-2xl border border-[#e3ecec] bg-[#f7fbfb] p-5">
+      <div className="relative overflow-hidden rounded-[1.75rem] border border-[#dff1ec] bg-white p-5 shadow-[0_20px_50px_rgba(18,50,74,0.09)] sm:p-6">
+        <div className="brand-ribbon absolute inset-x-6 top-0 h-1.5 rounded-b-full" />
+        <div className="rounded-2xl border border-[#dff1ec] bg-[#f4fbf8] p-5">
           <div className="mb-4 flex items-center justify-between gap-4">
-            <p className="text-xs font-black uppercase tracking-[0.16em] text-[#245b64]">Processamento</p>
-            <p className="text-sm font-black text-[#245b64]">{processingProgress}%</p>
+            <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0098da]">Processamento</p>
+            <p className="text-sm font-black text-[#0098da]">{processingProgress}%</p>
           </div>
           <div className="h-3 overflow-hidden rounded-full bg-white shadow-inner">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#245b64] via-[#79c4c8] to-[#d5a33c] transition-all duration-100 ease-linear"
+              className="brand-ribbon h-full rounded-full transition-all duration-100 ease-linear"
               style={{ width: `${processingProgress}%` }}
             />
           </div>
@@ -639,8 +639,8 @@ function StepContent({
             <InfoTile key={highlight} title={`Sinal ${index + 1}`} text={highlight} accent={index === 0 ? "yellow" : index === 1 ? "blue" : "green"} />
           ))}
         </div>
-        <div className="rounded-[2rem] border border-[#eadfbc] bg-gradient-to-br from-[#fffaf0] to-[#f7fbfb] p-5 shadow-[0_16px_36px_rgba(56,71,87,0.08)]">
-          <p className="text-base leading-7 text-[#526170]">
+        <div className="rounded-[2rem] border border-[#ffe386] bg-gradient-to-br from-[#fff8d9] to-[#f4fbf8] p-5 shadow-[0_16px_36px_rgba(18,50,74,0.08)]">
+          <p className="text-base font-medium leading-7 text-[#426276]">
             O mapa mostra que sua família valoriza uma escola com presença próxima, rotina segura e formação humana. Esse perfil combina com ambientes menores, comunicação constante e vínculo real entre equipe, criança e responsáveis.
           </p>
         </div>
@@ -672,9 +672,10 @@ function StepContent({
 
   return (
     <div className="grid gap-4">
-      <div className="rounded-[2rem] border border-[#dfe9e9] bg-[#f7fbfb] p-5 shadow-[0_18px_44px_rgba(56,71,87,0.08)] sm:p-6">
-        <p className="text-sm font-black uppercase tracking-[0.16em] text-[#d99022]">Próximo passo recomendado</p>
-        <p className="mt-3 text-base leading-7 text-[#526170]">
+      <div className="rounded-[2rem] border border-[#dff1ec] bg-[#f4fbf8] p-5 shadow-[0_18px_44px_rgba(18,50,74,0.08)] sm:p-6">
+        <div className="brand-ribbon mb-5 h-1.5 w-32 rounded-full" />
+        <p className="text-sm font-black uppercase tracking-[0.16em] text-[#0098da]">Próximo passo recomendado</p>
+        <p className="mt-3 text-base font-medium leading-7 text-[#426276]">
           Para a família de {answers.childName || "sua criança"}, o Happy Day se destaca por unir acolhimento, atenção personalizada, formação com valores e proximidade com os pais. Uma conversa consultiva ajuda a transformar o mapa em uma decisão mais segura.
         </p>
       </div>
@@ -682,7 +683,7 @@ function StepContent({
         href="https://wa.me/551144611826?text=Ol%C3%A1%2C%20quero%20conhecer%20o%20Col%C3%A9gio%20Happy%20Day"
         target="_blank"
         rel="noreferrer"
-        className="flex min-h-16 items-center justify-center rounded-2xl bg-[#245b64] px-6 text-center text-base font-black text-white shadow-[0_18px_38px_rgba(36,91,100,0.3)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#1d4d55]"
+        className="flex min-h-16 items-center justify-center rounded-2xl bg-[#0098da] px-6 text-center text-base font-black text-white shadow-[0_18px_38px_rgba(0,152,218,0.28)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#0088c4]"
       >
         Falar no WhatsApp
       </a>
@@ -690,7 +691,7 @@ function StepContent({
         href="https://wa.me/551144611826?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20visita%20ao%20Col%C3%A9gio%20Happy%20Day"
         target="_blank"
         rel="noreferrer"
-        className="flex min-h-16 items-center justify-center rounded-2xl border border-[#245b64]/25 bg-white px-6 text-center text-base font-black text-[#245b64] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f4fbfb]"
+        className="flex min-h-16 items-center justify-center rounded-2xl border border-[#0098da]/25 bg-white px-6 text-center text-base font-black text-[#0098da] shadow-[0_10px_24px_rgba(18,50,74,0.06)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f4fbff]"
       >
         Agendar visita pelo WhatsApp
       </a>
@@ -714,7 +715,7 @@ function Dashboard({ answers }: { answers: Answers }) {
 
   return (
     <div className="grid gap-4">
-      <div className="relative overflow-hidden rounded-[1.75rem] border border-[#dce8e8] bg-[#102f39] p-5 text-white shadow-[0_24px_58px_rgba(16,47,57,0.22)] sm:p-6">
+      <div className="relative overflow-hidden rounded-[1.75rem] border border-white/12 bg-[#12324a] p-5 text-white shadow-[0_24px_58px_rgba(18,50,74,0.24)] sm:p-6">
         <Image
           src="/brand/criancas-15.jpg.jpeg"
           alt=""
@@ -722,12 +723,13 @@ function Dashboard({ answers }: { answers: Answers }) {
           sizes="(min-width: 640px) 680px, 100vw"
           className="object-cover opacity-25"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#102f39]/94 via-[#174956]/86 to-[#245b64]/80" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#12324a]/94 via-[#16425d]/88 to-[#0098da]/72" />
         <div className="relative">
+          <div className="brand-ribbon mb-5 h-1.5 w-40 rounded-full" />
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#f7d98a]">Relatório familiar premium</p>
-              <h3 className="mt-3 text-2xl font-semibold leading-tight sm:text-4xl">Escola acolhedora, estruturada e próxima da família</h3>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#ffcc29]">Relatório familiar premium</p>
+              <h3 className="mt-3 text-2xl font-black leading-tight sm:text-4xl">Escola acolhedora, estruturada e próxima da família</h3>
             </div>
             <div className="rounded-xl border border-white/18 bg-white/12 px-4 py-3 text-left backdrop-blur sm:text-right">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/62">perfil</p>
@@ -753,36 +755,36 @@ function Dashboard({ answers }: { answers: Answers }) {
         ))}
       </div>
 
-      <div className="rounded-[1.75rem] border border-[#e5ddcd] bg-[#fffdfa] p-5 shadow-[0_18px_44px_rgba(56,71,87,0.08)]">
+      <div className="rounded-[1.75rem] border border-[#dff1ec] bg-white p-5 shadow-[0_18px_44px_rgba(18,50,74,0.08)]">
         <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.16em] text-[#d99022]">Ambiente ideal recomendado</p>
-            <h4 className="mt-3 text-2xl font-semibold leading-tight text-[#24323f]">{answers.environment || "Familiar e próximo"}</h4>
+            <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0098da]">Ambiente ideal recomendado</p>
+            <h4 className="mt-3 text-2xl font-black leading-tight text-[#12324a]">{answers.environment || "Familiar e próximo"}</h4>
           </div>
-          <p className="text-base leading-7 text-[#526170]">
+          <p className="text-base font-medium leading-7 text-[#426276]">
             Para este perfil, o ambiente ideal deve combinar rotina previsível, vínculo com adultos de referência e comunicação próxima. A escola precisa transmitir confiança tanto na chegada da criança quanto no acompanhamento diário da família.
           </p>
         </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[0.92fr_1.08fr]">
-        <div className="rounded-[1.75rem] border border-[#e0e8e9] bg-white p-5 shadow-[0_16px_38px_rgba(56,71,87,0.08)]">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-[#d99022]">Resumo do perfil</p>
-          <p className="mt-3 text-base leading-7 text-[#526170]">
+        <div className="rounded-[1.75rem] border border-[#dff1ec] bg-white p-5 shadow-[0_16px_38px_rgba(18,50,74,0.08)]">
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0098da]">Resumo do perfil</p>
+          <p className="mt-3 text-base font-medium leading-7 text-[#426276]">
             O mapa indica uma família que procura segurança emocional, rotina próxima e sinais claros de cuidado. A escola ideal precisa mostrar presença adulta, comunicação transparente e um cotidiano em que {child} seja percebido de perto.
           </p>
         </div>
 
-        <div className="rounded-[1.75rem] border border-[#dce8e8] bg-[#f7fbfb] p-5 shadow-[0_16px_38px_rgba(56,71,87,0.08)]">
-          <p className="text-xs font-black uppercase tracking-[0.16em] text-[#245b64]">Como o Happy Day se conecta</p>
+        <div className="rounded-[1.75rem] border border-[#dff1ec] bg-[#f4fbf8] p-5 shadow-[0_16px_38px_rgba(18,50,74,0.08)]">
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-[#0098da]">Como o Happy Day se conecta</p>
           <div className="mt-4 grid gap-3">
             {[
               "Turmas menores favorecem atenção personalizada.",
               "Ambiente acolhedor ajuda na adaptação e na confiança.",
               "Formação com valores aproxima escola e família.",
             ].map((item) => (
-              <div key={item} className="flex gap-3 rounded-xl bg-white px-4 py-3 text-sm font-semibold leading-6 text-[#526170]">
-                <span className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-[#d5a33c]" />
+              <div key={item} className="flex gap-3 rounded-xl bg-white px-4 py-3 text-sm font-bold leading-6 text-[#426276] shadow-[0_8px_18px_rgba(18,50,74,0.04)]">
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-[#a8cf45]" />
                 {item}
               </div>
             ))}
@@ -797,16 +799,16 @@ function ChoiceInstruction({ step }: { step: Step }) {
   if (step.kind === "multi") {
     const limit = step.maxSelections || 3;
     return (
-      <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-[#e5ddcd] bg-[#fffaf0] px-4 py-3 text-sm font-bold text-[#715d32]">
+      <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-[#ffe386] bg-[#fff8d9] px-4 py-3 text-sm font-black text-[#6f5a00]">
         <span>Escolha até {limit} opções</span>
-        <span className="hidden text-xs uppercase tracking-[0.16em] text-[#9b8757] sm:inline">seleção múltipla</span>
+        <span className="hidden text-xs uppercase tracking-[0.16em] text-[#0098da] sm:inline">seleção múltipla</span>
       </div>
     );
   }
 
   if (step.kind === "single") {
     return (
-      <div className="mt-2 rounded-xl border border-[#dbe7e7] bg-[#f6fbfa] px-4 py-3 text-sm font-bold text-[#245b64]">
+      <div className="mt-2 rounded-xl border border-[#d9efe9] bg-[#f4fbf8] px-4 py-3 text-sm font-black text-[#0098da]">
         Escolha uma opção
       </div>
     );
@@ -816,15 +818,15 @@ function ChoiceInstruction({ step }: { step: Step }) {
 }
 
 function ResultCard({ label, value, detail, accent }: { label: string; value: string; detail: string; accent: string }) {
-  const accentClass = accent === "blue" ? "bg-[#77c7cc]" : accent === "green" ? "bg-[#8abf78]" : "bg-[#f2b546]";
+  const accentClass = accent === "blue" ? "bg-[#0098da]" : accent === "green" ? "bg-[#a8cf45]" : "bg-[#ffcc29]";
 
   return (
-    <div className="group relative overflow-hidden rounded-[1.5rem] border border-[#e0e8e9] bg-white p-5 shadow-[0_16px_38px_rgba(56,71,87,0.08)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_48px_rgba(56,71,87,0.12)]">
-      <div className="absolute inset-y-0 right-0 w-16 border-l border-[#eee6d8] bg-[#fbf7ee]/70" />
+    <div className="group relative overflow-hidden rounded-[1.5rem] border border-[#dff1ec] bg-white p-5 shadow-[0_16px_38px_rgba(18,50,74,0.08)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_48px_rgba(18,50,74,0.12)]">
+      <div className="absolute inset-y-0 right-0 w-16 border-l border-[#e2f0ed] bg-[#f4fbf8]/80" />
       <div className={`h-1.5 w-14 rounded-full ${accentClass}`} />
-      <p className="mt-5 text-xs font-black uppercase tracking-[0.14em] text-[#7a8793]">{label}</p>
-      <p className="mt-2 text-xl font-black text-[#24323f]">{value}</p>
-      <p className="mt-2 text-sm leading-6 text-[#64717f]">{detail}</p>
+      <p className="mt-5 text-xs font-black uppercase tracking-[0.14em] text-[#5c7382]">{label}</p>
+      <p className="mt-2 text-xl font-black text-[#12324a]">{value}</p>
+      <p className="mt-2 text-sm font-medium leading-6 text-[#4d6f82]">{detail}</p>
     </div>
   );
 }
@@ -850,7 +852,7 @@ function TextInput({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-black text-[#394b5a]">{label}</span>
+      <span className="mb-2 block text-sm font-black text-[#12324a]">{label}</span>
       <input
         type={type}
         value={value}
@@ -858,23 +860,23 @@ function TextInput({
         maxLength={maxLength}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
-        className={`h-15 min-h-14 w-full rounded-2xl border bg-white px-4 text-base font-semibold text-[#223244] shadow-[0_12px_26px_rgba(56,71,87,0.05)] outline-none transition duration-300 placeholder:text-[#a1aab3] focus:-translate-y-0.5 focus:border-[#245b64] focus:ring-4 focus:ring-[#8ec9cf]/25 ${
-          error ? "border-[#d77b61] bg-[#fff8f5]" : "border-[#dce5e7]"
+        className={`h-15 min-h-14 w-full rounded-2xl border bg-white px-4 text-base font-semibold text-[#12324a] shadow-[0_12px_26px_rgba(18,50,74,0.05)] outline-none transition duration-300 placeholder:text-[#91a5b0] focus:-translate-y-0.5 focus:border-[#0098da] focus:ring-4 focus:ring-[#0098da]/16 ${
+          error ? "border-[#ed3237]/60 bg-[#fff4f3]" : "border-[#d8ebe8]"
         }`}
       />
-      {error ? <span className="mt-2 block text-sm font-semibold text-[#9b4a32]">Campo obrigatório.</span> : null}
+      {error ? <span className="mt-2 block text-sm font-bold text-[#b6292d]">Campo obrigatório.</span> : null}
     </label>
   );
 }
 
 function InfoTile({ title, text, accent = "yellow" }: { title: string; text: ReactNode; accent?: "yellow" | "blue" | "green" }) {
-  const accentClass = accent === "blue" ? "bg-[#77c7cc]" : accent === "green" ? "bg-[#8abf78]" : "bg-[#f2b546]";
+  const accentClass = accent === "blue" ? "bg-[#0098da]" : accent === "green" ? "bg-[#a8cf45]" : "bg-[#ffcc29]";
 
   return (
-    <div className="relative overflow-hidden rounded-[1.5rem] border border-[#e0e8e9] bg-white p-5 shadow-[0_16px_38px_rgba(56,71,87,0.08)]">
+    <div className="relative overflow-hidden rounded-[1.5rem] border border-[#dff1ec] bg-white p-5 shadow-[0_16px_38px_rgba(18,50,74,0.08)]">
       <div className={`mb-4 h-1.5 w-12 rounded-full ${accentClass} opacity-90`} />
-      <p className="text-base font-black text-[#24323f]">{title}</p>
-      <p className="mt-2 text-sm leading-6 text-[#64717f]">{text}</p>
+      <p className="text-base font-black text-[#12324a]">{title}</p>
+      <p className="mt-2 text-sm font-medium leading-6 text-[#4d6f82]">{text}</p>
     </div>
   );
 }
@@ -883,10 +885,10 @@ function StatusLine({ text, active = true }: { text: string; active?: boolean })
   return (
     <div
       className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-bold shadow-[0_12px_24px_rgba(56,71,87,0.05)] transition duration-500 ${
-        active ? "border-[#dbe7e7] bg-white text-[#526170]" : "border-[#ebe3d5] bg-[#fffaf0] text-[#9b8757]"
+        active ? "border-[#d9efe9] bg-white text-[#426276]" : "border-[#ffe386] bg-[#fff8d9] text-[#806600]"
       }`}
     >
-      <span className={`h-2.5 w-2.5 rounded-sm transition duration-500 ${active ? "bg-[#245b64]" : "bg-[#d5a33c]/45"}`} />
+      <span className={`h-2.5 w-2.5 rounded-sm transition duration-500 ${active ? "bg-[#0098da]" : "bg-[#ffcc29]/80"}`} />
       {text}
     </div>
   );
@@ -895,10 +897,10 @@ function StatusLine({ text, active = true }: { text: string; active?: boolean })
 function BackgroundMotifs() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(213,163,60,0.12),transparent_34%),linear-gradient(300deg,rgba(36,91,100,0.1),transparent_38%)]" />
-      <div className="absolute inset-0 opacity-[0.28] [background-image:linear-gradient(#dfd6c6_1px,transparent_1px),linear-gradient(90deg,#dfd6c6_1px,transparent_1px)] [background-size:72px_72px]" />
-      <div className="absolute left-0 top-24 h-px w-full bg-gradient-to-r from-transparent via-[#d6c7aa] to-transparent" />
-      <div className="absolute bottom-16 left-0 h-px w-full bg-gradient-to-r from-transparent via-[#c9d8d8] to-transparent" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#eaf8f3_0%,#f5fbf8_48%,#fff6d7_100%)]" />
+      <div className="absolute inset-0 opacity-[0.24] [background-image:linear-gradient(#cde9e3_1px,transparent_1px),linear-gradient(90deg,#cde9e3_1px,transparent_1px)] [background-size:72px_72px]" />
+      <div className="absolute left-0 top-24 h-px w-full bg-gradient-to-r from-transparent via-[#a8cf45]/55 to-transparent" />
+      <div className="absolute bottom-16 left-0 h-px w-full bg-gradient-to-r from-transparent via-[#0098da]/28 to-transparent" />
     </div>
   );
 }
