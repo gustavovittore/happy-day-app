@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eaf8f3;
-  --foreground: #12324a;
+  --background: #041120;
+  --foreground: #fff8eb;
   --happy-blue: #0098da;
   --happy-green: #a8cf45;
-  --happy-yellow: #ffcc29;
+  --happy-yellow: #f5b73b;
   --happy-red: #ed3237;
   --happy-navy: #12324a;
-  --happy-ink: #2f5568;
-  --happy-mint: #eaf8f3;
-  --happy-cream: #fff6d7;
+  --happy-ink: #061827;
+  --happy-mint: #e8dfca;
+  --happy-cream: #fff8eb;
+  --happy-gold: #f5b73b;
+  --happy-gold-deep: #b86c14;
 }
 
 @theme inline {
@@ -34,6 +36,10 @@ html {
   overflow-x: hidden;
 }
 
+.app-shell {
+  min-width: 0;
+}
+
 .brand-ribbon {
   background: linear-gradient(
     90deg,
@@ -42,6 +48,33 @@ html {
     var(--happy-yellow) 50% 75%,
     var(--happy-red) 75% 100%
   );
+}
+
+.gold-progress {
+  background: linear-gradient(90deg, #fff0b4 0%, var(--happy-gold) 42%, var(--happy-gold-deep) 100%);
+  box-shadow: 0 0 18px rgba(245, 183, 59, 0.42);
+}
+
+.premium-frame::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 224, 149, 0.08);
+}
+
+.premium-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 26%),
+    radial-gradient(circle at 16% 0%, rgba(245, 183, 59, 0.12), transparent 32%),
+    radial-gradient(circle at 100% 100%, rgba(0, 152, 218, 0.1), transparent 34%);
+  opacity: 0.9;
 }
 
 button,
@@ -79,5 +112,29 @@ input {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 520px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  .app-shell {
+    width: 100vw;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .premium-frame {
+    width: min(calc(100vw - 1.5rem), 366px);
+    max-width: min(calc(100vw - 1.5rem), 366px);
+  }
+
+  .app-shell footer {
+    width: min(calc(100vw - 1.5rem), 366px);
+    max-width: min(calc(100vw - 1.5rem), 366px);
   }
 }
